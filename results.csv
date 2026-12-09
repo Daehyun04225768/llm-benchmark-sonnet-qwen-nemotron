@@ -2,6 +2,23 @@ env,model,task,category,rep,score,wall_s,tokens_in,tokens_out,decode_tok_s,harne
 aerogravity,qwen38_27b,T01,coding,1,0.0,231.0,,,,agent,missing solution.py
 aerogravity,qwen38_27b,T02,coding,1,0.0,151.1,,,,agent,"grader error: SyntaxError: invalid syntax (fixed.py, line 1)"
 aerogravity,qwen38_27b,T03,coding,1,0.0,79.0,,,,agent,"grader error: IndentationError: expected an indented block (lru.py, line 12)"
+aerogravity,qwen38_27b,T04,script,1,0.0,24.2,,,,agent,missing report.py
+aerogravity,qwen38_27b,T05,script,1,0.0,302.2,,,,agent,missing organize.py
+aerogravity,qwen38_27b,T06,reasoning,1,0.0,411.6,,,,agent,missing answers.json
+aerogravity,qwen38_27b,T07,long-context,1,0.0,190.9,,,,agent,missing answers.json
+aerogravity,qwen38_27b,T08,instruction,1,0.0,67.7,,,,agent,missing out.json
+aerogravity,qwen38_27b,T09,korean,1,0.0,259.5,,,,agent,missing summary.md
+aerogravity,qwen38_27b,T10,script,1,0.0,341.1,,,,agent,missing parse_log.py
+aerogravity,qwen38_27b,T11,sql,1,1.0,83.2,,,,agent,"cols=['city', 'total_amount', 'order_count'] rows_match=True"
+aerogravity,qwen38_27b,T12,coding-hard,1,0.0,347.7,,,,agent,grader error: AttributeError: module 'm_calc' has no attribute 'evaluate'
+aerogravity,qwen38_27b,T13,coding-hard,1,0.0,165.5,,,,agent,missing justify.py
+aerogravity,qwen38_27b,T14,coding-hard,1,0.0,181.2,,,,agent,missing planner.py
+aerogravity,qwen38_27b,T15,script-hard,1,0.0,153.0,,,,agent,"run error: ] + {8 - (i % 7 and i // 5 or 6 * ((m in [9, 11])) ): m for m}.get(2) and _dim()
+                                                                                          ^
+SyntaxError: invalid syntax"
+aerogravity,qwen38_27b,T16,long-hard,1,0.0,621.3,,,,agent,missing answers.json
+aerogravity,qwen38_27b,T17,logic-hard,1,0.0,377.9,,,,agent,missing answers.json
+aerogravity,qwen38_27b,T18,sql-hard,1,0.0,68.8,,,,agent,"sql error: near ""?"": syntax error"
 claude-cli,sonnet55,T01,coding,1,1.0,5.8,47720,477,,agent,all pass
 claude-cli,sonnet55,T02,coding,1,1.0,8.6,72661,1074,,agent,all pass
 claude-cli,sonnet55,T03,coding,1,1.0,5.8,47779,550,,agent,all pass
