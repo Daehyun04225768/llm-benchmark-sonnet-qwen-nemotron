@@ -492,7 +492,7 @@ if __name__ == "__main__":
     flt = sys.argv[1] if len(sys.argv) > 1 else ""
     for rep in sorted((ROOT / "runs").glob("*/*/T*/rep*")):
         if flt in str(rep.relative_to(ROOT / "runs")):
-            if rep.parts[-4] == "aerogravity":  # 수동 환경: 실행 완료(wall_s 기록)된 rep 만 채점
+            if rep.parts[-4].startswith("aerogravity"):  # 수동 환경: 실행 완료(wall_s 기록)된 rep 만 채점
                 m = json.loads((rep / "meta.json").read_text(encoding="utf-8"))
                 if "wall_s" not in m: continue
             s, d = grade_dir(rep)

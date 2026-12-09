@@ -19,6 +19,24 @@ SyntaxError: invalid syntax"
 aerogravity,qwen38_27b,T16,long-hard,1,0.0,621.3,,,,agent,missing answers.json
 aerogravity,qwen38_27b,T17,logic-hard,1,0.0,377.9,,,,agent,missing answers.json
 aerogravity,qwen38_27b,T18,sql-hard,1,0.0,68.8,,,,agent,"sql error: near ""?"": syntax error"
+aerogravity-think-low,qwen38_27b,T01,coding,1,0.0,147.1,,,,agent,missing solution.py
+aerogravity-think-low,qwen38_27b,T02,coding,1,0.0,180.2,,,,agent,missing fixed.py
+aerogravity-think-low,qwen38_27b,T03,coding,1,0.0,189.0,,,,agent,missing lru.py
+aerogravity-think-low,qwen38_27b,T04,script,1,0.0,315.4,,,,agent,"run error: _Model_Daehyun/BanchMark_sonnet5.5_Qwen3.8_27b/runs/aerogravity-think-low/qwen38_27b/T04/rep1/answer/report.py on line 6, but no encoding declared; see http://python.org/dev/peps/pep-0263/ for details"
+aerogravity-think-low,qwen38_27b,T05,script,1,0.0,124.7,,,,agent,missing organize.py
+aerogravity-think-low,qwen38_27b,T06,reasoning,1,0.0,188.2,,,,agent,missing answers.json
+aerogravity-think-low,qwen38_27b,T07,long-context,1,0.0,874.9,,,,agent,missing answers.json
+aerogravity-think-low,qwen38_27b,T08,instruction,1,0.0,168.3,,,,agent,missing out.json
+aerogravity-think-low,qwen38_27b,T09,korean,1,0.4,546.0,,,,agent,"fail: 3-headings, sentences, terms"
+aerogravity-think-low,qwen38_27b,T10,script,1,0.0,157.6,,,,agent,missing parse_log.py
+aerogravity-think-low,qwen38_27b,T11,sql,1,0.0,426.6,,,,agent,missing query.sql
+aerogravity-think-low,qwen38_27b,T12,coding-hard,1,0.0,197.7,,,,agent,missing calc.py
+aerogravity-think-low,qwen38_27b,T13,coding-hard,1,0.0,374.3,,,,agent,missing justify.py
+aerogravity-think-low,qwen38_27b,T14,coding-hard,1,0.0,189.4,,,,agent,missing planner.py
+aerogravity-think-low,qwen38_27b,T15,script-hard,1,0.0,524.1,,,,agent,missing ledger.py
+aerogravity-think-low,qwen38_27b,T16,long-hard,1,0.0,206.6,,,,agent,missing answers.json
+aerogravity-think-low,qwen38_27b,T17,logic-hard,1,0.0,58.6,,,,agent,missing answers.json
+aerogravity-think-low,qwen38_27b,T18,sql-hard,1,0.0,330.8,,,,agent,"sql error: near ""SELECT"": syntax error"
 claude-cli,sonnet55,T01,coding,1,1.0,5.8,47720,477,,agent,all pass
 claude-cli,sonnet55,T02,coding,1,1.0,8.6,72661,1074,,agent,all pass
 claude-cli,sonnet55,T03,coding,1,1.0,5.8,47779,550,,agent,all pass

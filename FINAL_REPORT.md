@@ -72,6 +72,16 @@
 - Nemotron은 aerogravity에서 측정하지 않았습니다(설정 변경 승인 필요). 상세: `COMPARE.md`, 각 rep의 `meta.json` note.
 - T15는 Mac 잠금 때문에 타이머가 부풀어 wall_s를 Ollama 로그 기준 153초로 보정했습니다.
 
+### 7-1. aerogravity thinking=low 재측정 (환경 `aerogravity-think-low`, rep1, 18과제)
+| 항목 | aerogravity (thinking off) | aerogravity (thinking **low**) |
+|---|---|---|
+| 평균 점수 | 0.056 (T11만 1.00) | **0.022** (T09 0.40, 나머지 0.00) |
+| 공통 양상 | 단어 나열 루프·깨진 코드 | 동일 + 영문 사고 카드는 표시되나 도구 호출 없이 종료("도구 호출을 만들지 못한 채 종료"/terminated) |
+- 결론: thinking을 low로 올려도 개선되지 않았고 오히려 사고 텍스트만 길어지고 도구 호출로 이어지지 않는 경우가 늘었습니다(T05·T10·T16·T17). 퇴화 루프(T06·T08·T11~T14)와 깨진 파일(T09·T18)은 그대로입니다.
+- 정상 흐름이 보인 사례: T04(read_file→write_file)·T07(read_file 성공)·T09/T18(write_file 후 자체 수정 시도)이나 최종 파일 품질이 채점 기준에 못 미쳤습니다.
+- 측정 무결성: T07·T08은 이전 요청이 Ollama 대기열을 점유한 상태에서 타임아웃나 무효 처리 후, Ollama 재시작 뒤 새 대화로 재측정했습니다(`meta.json`의 `prev_invalid` 참고). 퇴화 루프로 앱이 중단한 뒤에도 백엔드 생성이 수 분 이어지는 사례가 있어(T11 5m50s) 다음 과제 전 Ollama 유휴를 확인했습니다.
+- 설정 `aerogravity.ollama.qwenThinking`은 측정 후 제거해 원본과 동일하게 복원했습니다.
+
 ## 8. 미실행 항목
 - Sonnet 분산 측정, LM Studio 엔진 비교, 추가 어려운 과제
 - `runs/smoke-claude` 삭제(수동)
