@@ -1,0 +1,8 @@
+{
+ "id": "T13",
+ "category": "coding-hard",
+ "title": "텍스트 양쪽 정렬",
+ "files": [
+  "justify.py"
+ ]
+}

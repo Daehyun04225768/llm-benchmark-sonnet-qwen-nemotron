@@ -1,0 +1,8 @@
+{
+ "id": "T14",
+ "category": "coding-hard",
+ "title": "작업 계획 (위상정렬)",
+ "files": [
+  "planner.py"
+ ]
+}

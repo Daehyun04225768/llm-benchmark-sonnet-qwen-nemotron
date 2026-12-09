@@ -1,0 +1,8 @@
+{
+ "id": "T11",
+ "category": "sql",
+ "title": "SQL 질의",
+ "files": [
+  "query.sql"
+ ]
+}

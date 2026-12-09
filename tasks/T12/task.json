@@ -1,0 +1,8 @@
+{
+ "id": "T12",
+ "category": "coding-hard",
+ "title": "수식 계산기",
+ "files": [
+  "calc.py"
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "id": "T07",
+ "category": "long-context",
+ "title": "긴 문서 검색",
+ "files": [
+  "answers.json"
+ ]
+}

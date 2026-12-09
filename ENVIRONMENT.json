@@ -1,0 +1,30 @@
+{
+ "captured_at": "2026-12-08 18:08:17",
+ "hardware": {
+  "model": "Mac mini",
+  "chip": "Apple M4 Pro",
+  "cores": "12 (8 Performance and 4 Efficiency)",
+  "memory": "64 GB",
+  "gpu_cores": "16",
+  "summary": "Mac mini / Apple M4 Pro / 64 GB 통합메모리"
+ },
+ "macos": "26.7.1",
+ "python_system": "Python 3.9.6",
+ "ollama": {
+  "version": "ollama version is 0.40.19",
+  "models": "NAME                  ID              SIZE     MODIFIED     \nqwen3.8:27b-q4_K_M    25b843619e94    17 GB    3 weeks ago     \ngemma4:26b            c55a68521b9d    17 GB    6 months ago",
+  "env": "",
+  "show": {
+   "qwen3.8:27b-q4_K_M": "Model\n    architecture        qwen35             \n    parameters          27.3B              \n    context length      262144             \n    embedding length    5120               \n    quantization        Q4_K_M             \n    requires            0.32.12            \n    renderer            qwen3.8            \n    parser              qwen3.5            \n    template source     renderer_parser    \n\n  Capabilities\n    completion     \n    vision         \n    tools          \n    thinking       \n        levels     false, low, medium, xhigh    \n        default    medium                       \n\n  Projector",
+   "gemma4:26b": "Model\n    architecture        gemma4             \n    parameters          25.8B              \n    context length      262144             \n    embedding length    2816               \n    quantization        Q4_K_M             \n    renderer            gemma4-large       \n    parser              gemma4             \n    template source     renderer_parser    \n\n  Capabilities\n    completion     \n    vision         \n    tools          \n    thinking       \n        levels     false, true    \n        default    true           \n\n  Parameters\n    stop    \"<turn|>\""
+  }
+ },
+ "apps": {
+  "Aerogravity": "1.121.04183",
+  "Ollama": "0.40.19",
+  "LM Studio": "0.4.14+4",
+  "Claude": "18.35363.2"
+ },
+ "power": "Now drawing from 'AC Power'",
+ "disk_free": "/dev/disk7s1   1.8Ti   296Gi   1.5Ti    16%    753k   16G    0%   /Volumes/AI_Model_Daehyun"
+}

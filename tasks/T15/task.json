@@ -1,0 +1,8 @@
+{
+ "id": "T15",
+ "category": "script-hard",
+ "title": "지저분한 가계부 CSV",
+ "files": [
+  "ledger.py"
+ ]
+}

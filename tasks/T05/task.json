@@ -1,0 +1,8 @@
+{
+ "id": "T05",
+ "category": "script",
+ "title": "파일 정리 함수",
+ "files": [
+  "organize.py"
+ ]
+}

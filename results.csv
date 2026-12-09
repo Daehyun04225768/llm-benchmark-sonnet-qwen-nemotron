@@ -1,0 +1,183 @@
+env,model,task,category,rep,score,wall_s,tokens_in,tokens_out,decode_tok_s,harness,detail
+claude-cli,sonnet55,T01,coding,1,1.0,5.8,47720,477,,agent,all pass
+claude-cli,sonnet55,T02,coding,1,1.0,8.6,72661,1074,,agent,all pass
+claude-cli,sonnet55,T03,coding,1,1.0,5.8,47779,550,,agent,all pass
+claude-cli,sonnet55,T04,script,1,1.0,8.2,72360,912,,agent,"ok keys: ['by_region', 'month_totals', 'top_product', 'skipped_rows']"
+claude-cli,sonnet55,T05,script,1,1.0,11.1,48545,1329,,agent,names_ok=True content_ok=True src_intact=True
+claude-cli,sonnet55,T06,reasoning,1,1.0,7.7,48040,812,,agent,"correct: ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7']"
+claude-cli,sonnet55,T07,long-context,1,1.0,8.2,100446,804,,agent,"correct: ['q1', 'q2', 'q3', 'q4', 'q5']"
+claude-cli,sonnet55,T08,instruction,1,1.0,10.9,48552,1230,,agent,all pass
+claude-cli,sonnet55,T09,korean,1,1.0,16.8,99142,2232,,agent,all pass
+claude-cli,sonnet55,T10,script,1,1.0,10.4,73543,1142,,agent,"ok keys: ['total', 'status_counts', 'top_ip', 'p95_latency_ms', 'error_rate_pct', 'malformed']"
+claude-cli,sonnet55,T11,sql,1,1.0,7.8,72092,781,,agent,"cols=['city', 'total_amount', 'order_count'] rows_match=True"
+claude-cli,sonnet55,T12,coding-hard,1,1.0,15.4,49521,2213,,agent,all pass
+claude-cli,sonnet55,T13,coding-hard,1,1.0,7.5,48288,783,,agent,all pass
+claude-cli,sonnet55,T14,coding-hard,1,1.0,10.7,48139,879,,agent,all pass
+claude-cli,sonnet55,T15,script-hard,1,1.0,17.5,50388,2357,,agent,"{'months': True, 'largest_expense': True, 'invalid_rows': True}"
+claude-cli,sonnet55,T16,long-hard,1,1.0,11.4,73260,1018,,agent,"correct: ['q1', 'q2', 'q3', 'q4', 'q5']"
+claude-cli,sonnet55,T17,logic-hard,1,1.0,17.0,73280,965,,agent,16/16 cells
+claude-cli,sonnet55,T18,sql-hard,1,1.0,8.4,72219,751,,agent,"cols=['customer_id', 'avg_gap_days', 'paid_orders'] rows_match=True"
+headless-api,nemotron3,T01,coding,1,1.0,11.2,310,436,38.9,headless,all pass
+headless-api,nemotron3,T02,coding,1,1.0,26.4,574,1220,46.27,headless,all pass
+headless-api,nemotron3,T03,coding,1,1.0,11.9,314,531,44.74,headless,all pass
+headless-api,nemotron3,T04,script,1,1.0,17.3,804,545,31.54,headless,"ok keys: ['by_region', 'month_totals', 'top_product', 'skipped_rows']"
+headless-api,nemotron3,T05,script,1,1.0,103.8,378,4837,46.6,headless,names_ok=True content_ok=True src_intact=True
+headless-api,nemotron3,T06,reasoning,1,1.0,21.6,438,1306,60.5,headless,"correct: ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7']"
+headless-api,nemotron3,T07,long-context,1,0.8,61.0,9438,2018,33.1,headless,"correct: ['q1', 'q2', 'q3', 'q4']"
+headless-api,nemotron3,T08,instruction,1,1.0,116.1,356,3840,33.06,headless,all pass
+headless-api,nemotron3,T09,korean,1,1.0,206.5,537,8980,43.48,headless,all pass
+headless-api,nemotron3,T10,script,1,1.0,44.1,1060,2063,46.82,headless,"ok keys: ['total', 'status_counts', 'top_ip', 'p95_latency_ms', 'error_rate_pct', 'malformed']"
+headless-api,nemotron3,T11,sql,1,1.0,12.6,417,445,35.42,headless,"cols=['city', 'total_amount', 'order_count'] rows_match=True"
+headless-api,nemotron3,T12,coding-hard,1,1.0,168.6,477,4793,28.43,headless,all pass
+headless-api,nemotron3,T13,coding-hard,1,1.0,23.3,410,1248,53.56,headless,all pass
+headless-api,nemotron3,T14,coding-hard,1,1.0,40.6,370,1145,28.23,headless,all pass
+headless-api,nemotron3,T15,script-hard,1,0.3333,203.9,1088,10003,49.05,headless,"{'months': False, 'largest_expense': True, 'invalid_rows': False}"
+headless-api,nemotron3,T16,long-hard,1,0.0,686.6,8988,32768,47.72,headless,missing answers.json
+headless-api,nemotron3,T17,logic-hard,1,1.0,65.9,724,4462,67.67,headless,16/16 cells
+headless-api,nemotron3,T18,sql-hard,1,1.0,22.0,478,966,43.89,headless,"cols=['customer_id', 'avg_gap_days', 'paid_orders'] rows_match=True"
+headless-api-64k,nemotron3,T16,long-hard,1,0.0,1438.9,8988,65536,45.55,headless,missing answers.json
+headless-api-var,nemotron3,T01,coding,1,1.0,14.6,310,847,58.21,headless,all pass
+headless-api-var,nemotron3,T01,coding,2,1.0,3.5,310,353,101.94,headless,all pass
+headless-api-var,nemotron3,T01,coding,3,1.0,11.2,310,464,41.59,headless,all pass
+headless-api-var,nemotron3,T02,coding,1,1.0,11.8,574,1252,106.26,headless,all pass
+headless-api-var,nemotron3,T02,coding,2,1.0,11.3,574,750,66.48,headless,all pass
+headless-api-var,nemotron3,T02,coding,3,1.0,12.1,574,1099,90.46,headless,all pass
+headless-api-var,nemotron3,T03,coding,1,1.0,12.6,314,669,52.92,headless,all pass
+headless-api-var,nemotron3,T03,coding,2,1.0,11.6,314,574,49.38,headless,all pass
+headless-api-var,nemotron3,T03,coding,3,1.0,33.9,314,525,15.49,headless,all pass
+headless-api-var,nemotron3,T04,script,1,1.0,31.4,804,2234,71.17,headless,"ok keys: ['by_region', 'month_totals', 'top_product', 'skipped_rows']"
+headless-api-var,nemotron3,T04,script,2,1.0,14.4,804,583,40.56,headless,"ok keys: ['by_region', 'month_totals', 'top_product', 'skipped_rows']"
+headless-api-var,nemotron3,T04,script,3,1.0,40.1,804,2178,54.32,headless,"ok keys: ['by_region', 'month_totals', 'top_product', 'skipped_rows']"
+headless-api-var,nemotron3,T05,script,1,1.0,28.2,378,1664,59.03,headless,names_ok=True content_ok=True src_intact=True
+headless-api-var,nemotron3,T05,script,2,1.0,13.1,378,585,44.76,headless,names_ok=True content_ok=True src_intact=True
+headless-api-var,nemotron3,T05,script,3,1.0,187.8,378,8533,45.43,headless,names_ok=True content_ok=True src_intact=True
+headless-api-var,nemotron3,T06,reasoning,1,1.0,30.9,438,1727,55.91,headless,"correct: ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7']"
+headless-api-var,nemotron3,T06,reasoning,2,1.0,18.3,438,1200,65.46,headless,"correct: ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7']"
+headless-api-var,nemotron3,T06,reasoning,3,1.0,16.7,438,1263,75.64,headless,"correct: ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7']"
+headless-api-var,nemotron3,T07,long-context,1,0.8,56.3,9438,3478,61.79,headless,"correct: ['q1', 'q2', 'q3', 'q4']"
+headless-api-var,nemotron3,T07,long-context,2,1.0,21.7,9438,1399,64.6,headless,"correct: ['q1', 'q2', 'q3', 'q4', 'q5']"
+headless-api-var,nemotron3,T07,long-context,3,1.0,42.2,9438,3254,77.18,headless,"correct: ['q1', 'q2', 'q3', 'q4', 'q5']"
+headless-api-var,nemotron3,T08,instruction,1,1.0,20.5,356,1454,70.81,headless,all pass
+headless-api-var,nemotron3,T08,instruction,2,1.0,39.6,356,3095,78.13,headless,all pass
+headless-api-var,nemotron3,T08,instruction,3,1.0,19.3,356,1393,72.32,headless,all pass
+headless-api-var,nemotron3,T09,korean,1,0.0,124.7,537,7202,57.75,headless,missing summary.md
+headless-api-var,nemotron3,T09,korean,2,0.0,66.2,537,5337,80.57,headless,missing summary.md
+headless-api-var,nemotron3,T09,korean,3,0.0,51.7,537,2813,54.42,headless,missing summary.md
+headless-api-var,nemotron3,T10,script,1,1.0,30.3,1060,2544,83.9,headless,"ok keys: ['total', 'status_counts', 'top_ip', 'p95_latency_ms', 'error_rate_pct', 'malformed']"
+headless-api-var,nemotron3,T10,script,2,1.0,31.5,1060,2431,77.09,headless,"ok keys: ['total', 'status_counts', 'top_ip', 'p95_latency_ms', 'error_rate_pct', 'malformed']"
+headless-api-var,nemotron3,T10,script,3,1.0,46.3,1060,3093,66.83,headless,"ok keys: ['total', 'status_counts', 'top_ip', 'p95_latency_ms', 'error_rate_pct', 'malformed']"
+headless-api-var,nemotron3,T11,sql,1,1.0,11.6,417,493,42.32,headless,"cols=['city', 'total_amount', 'order_count'] rows_match=True"
+headless-api-var,nemotron3,T11,sql,2,1.0,6.2,417,452,72.39,headless,"cols=['city', 'total_amount', 'order_count'] rows_match=True"
+headless-api-var,nemotron3,T11,sql,3,1.0,5.9,417,420,70.84,headless,"cols=['city', 'total_amount', 'order_count'] rows_match=True"
+headless-api-var,nemotron3,T12,coding-hard,1,1.0,126.0,477,5768,45.79,headless,all pass
+headless-api-var,nemotron3,T12,coding-hard,2,0.0,166.2,477,10349,62.26,headless,forbidden eval/exec
+headless-api-var,nemotron3,T12,coding-hard,3,1.0,271.7,477,14558,53.58,headless,all pass
+headless-api-var,nemotron3,T13,coding-hard,1,1.0,19.2,410,1013,52.72,headless,all pass
+headless-api-var,nemotron3,T13,coding-hard,2,1.0,21.1,410,1597,75.72,headless,all pass
+headless-api-var,nemotron3,T13,coding-hard,3,1.0,21.6,410,1188,54.91,headless,all pass
+headless-api-var,nemotron3,T14,coding-hard,1,1.0,41.5,370,2085,50.19,headless,all pass
+headless-api-var,nemotron3,T14,coding-hard,2,1.0,22.0,370,1560,71.02,headless,all pass
+headless-api-var,nemotron3,T14,coding-hard,3,1.0,22.7,370,1820,80.31,headless,all pass
+headless-api-var,nemotron3,T15,script-hard,1,0.3333,31.3,1088,1322,42.18,headless,"{'months': False, 'largest_expense': True, 'invalid_rows': False}"
+headless-api-var,nemotron3,T15,script-hard,2,0.3333,21.2,1088,1431,67.53,headless,"{'months': False, 'largest_expense': True, 'invalid_rows': False}"
+headless-api-var,nemotron3,T15,script-hard,3,0.3333,118.7,1088,6245,52.63,headless,"{'months': False, 'largest_expense': True, 'invalid_rows': False}"
+headless-api-var,nemotron3,T17,logic-hard,1,1.0,85.4,724,5124,59.99,headless,16/16 cells
+headless-api-var,nemotron3,T17,logic-hard,2,0.0625,15.9,724,992,62.54,headless,1/16 cells
+headless-api-var,nemotron3,T17,logic-hard,3,1.0,123.1,724,6204,50.41,headless,16/16 cells
+headless-api-var,nemotron3,T18,sql-hard,1,0.2,16.8,478,769,45.75,headless,"cols=['customer_id', 'avg_gap_days', 'paid_orders'] rows_match=False"
+headless-api-var,nemotron3,T18,sql-hard,2,0.0,18.4,478,847,46.02,headless,missing query.sql
+headless-api-var,nemotron3,T18,sql-hard,3,1.0,34.5,478,1080,31.31,headless,"cols=['customer_id', 'avg_gap_days', 'paid_orders'] rows_match=True"
+headless-ollama,qwen38_27b,T01,coding,1,1.0,60.8,290,739,12.81,headless,all pass
+headless-ollama,qwen38_27b,T01,coding,2,1.0,59.2,290,739,12.51,headless,all pass
+headless-ollama,qwen38_27b,T01,coding,3,1.0,58.3,290,739,12.7,headless,all pass
+headless-ollama,qwen38_27b,T02,coding,1,1.0,167.1,559,2047,12.71,headless,all pass
+headless-ollama,qwen38_27b,T02,coding,2,1.0,161.1,559,2047,12.72,headless,all pass
+headless-ollama,qwen38_27b,T02,coding,3,1.0,161.2,559,2047,12.71,headless,all pass
+headless-ollama,qwen38_27b,T03,coding,1,1.0,51.2,301,612,12.8,headless,all pass
+headless-ollama,qwen38_27b,T03,coding,2,1.0,48.0,301,612,12.8,headless,all pass
+headless-ollama,qwen38_27b,T03,coding,3,1.0,48.0,301,612,12.79,headless,all pass
+headless-ollama,qwen38_27b,T04,script,1,1.0,143.8,748,1725,12.71,headless,"ok keys: ['by_region', 'month_totals', 'top_product', 'skipped_rows']"
+headless-ollama,qwen38_27b,T04,script,2,1.0,136.0,748,1725,12.7,headless,"ok keys: ['by_region', 'month_totals', 'top_product', 'skipped_rows']"
+headless-ollama,qwen38_27b,T04,script,3,1.0,136.0,748,1725,12.7,headless,"ok keys: ['by_region', 'month_totals', 'top_product', 'skipped_rows']"
+headless-ollama,qwen38_27b,T05,script,1,1.0,232.1,364,2893,12.68,headless,names_ok=True content_ok=True src_intact=True
+headless-ollama,qwen38_27b,T05,script,2,1.0,228.3,364,2893,12.68,headless,names_ok=True content_ok=True src_intact=True
+headless-ollama,qwen38_27b,T05,script,3,1.0,228.3,364,2893,12.68,headless,names_ok=True content_ok=True src_intact=True
+headless-ollama,qwen38_27b,T06,reasoning,1,1.0,87.7,422,1059,12.76,headless,"correct: ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7']"
+headless-ollama,qwen38_27b,T06,reasoning,2,1.0,83.2,422,1059,12.75,headless,"correct: ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7']"
+headless-ollama,qwen38_27b,T06,reasoning,3,1.0,83.2,422,1059,12.75,headless,"correct: ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7']"
+headless-ollama,qwen38_27b,T07,long-context,1,1.0,526.3,8134,5326,12.12,headless,"correct: ['q1', 'q2', 'q3', 'q4', 'q5']"
+headless-ollama,qwen38_27b,T07,long-context,2,1.0,440.0,8134,5326,12.11,headless,"correct: ['q1', 'q2', 'q3', 'q4', 'q5']"
+headless-ollama,qwen38_27b,T07,long-context,3,1.0,440.0,8134,5326,12.11,headless,"correct: ['q1', 'q2', 'q3', 'q4', 'q5']"
+headless-ollama,qwen38_27b,T08,instruction,1,1.0,183.4,339,2283,12.71,headless,all pass
+headless-ollama,qwen38_27b,T08,instruction,2,1.0,179.9,339,2283,12.71,headless,all pass
+headless-ollama,qwen38_27b,T08,instruction,3,1.0,179.9,339,2283,12.7,headless,all pass
+headless-ollama,qwen38_27b,T09,korean,1,1.0,453.4,508,5633,12.57,headless,all pass
+headless-ollama,qwen38_27b,T09,korean,2,1.0,448.3,508,5633,12.57,headless,all pass
+headless-ollama,qwen38_27b,T09,korean,3,1.0,448.3,508,5633,12.57,headless,all pass
+headless-ollama,qwen38_27b,T10,script,1,1.0,238.8,1037,2877,12.63,headless,"ok keys: ['total', 'status_counts', 'top_ip', 'p95_latency_ms', 'error_rate_pct', 'malformed']"
+headless-ollama,qwen38_27b,T10,script,2,1.0,228.1,1037,2877,12.62,headless,"ok keys: ['total', 'status_counts', 'top_ip', 'p95_latency_ms', 'error_rate_pct', 'malformed']"
+headless-ollama,qwen38_27b,T10,script,3,1.0,228.1,1037,2877,12.62,headless,"ok keys: ['total', 'status_counts', 'top_ip', 'p95_latency_ms', 'error_rate_pct', 'malformed']"
+headless-ollama,qwen38_27b,T11,sql,1,1.0,41.9,400,483,12.78,headless,"cols=['city', 'total_amount', 'order_count'] rows_match=True"
+headless-ollama,qwen38_27b,T11,sql,2,1.0,38.0,400,483,12.78,headless,"cols=['city', 'total_amount', 'order_count'] rows_match=True"
+headless-ollama,qwen38_27b,T11,sql,3,1.0,38.0,400,483,12.77,headless,"cols=['city', 'total_amount', 'order_count'] rows_match=True"
+headless-ollama,qwen38_27b,T12,coding-hard,1,1.0,699.4,463,8636,12.43,headless,all pass
+headless-ollama,qwen38_27b,T13,coding-hard,1,1.0,133.6,390,1646,12.71,headless,all pass
+headless-ollama,qwen38_27b,T14,coding-hard,1,1.0,118.6,359,1461,12.72,headless,all pass
+headless-ollama,qwen38_27b,T15,script-hard,1,1.0,750.4,1054,9193,12.43,headless,"{'months': True, 'largest_expense': True, 'invalid_rows': True}"
+headless-ollama,qwen38_27b,T16,long-hard,1,0.0,2112.6,8711,24057,11.39,headless,missing answers.json
+headless-ollama,qwen38_27b,T17,logic-hard,1,1.0,195.7,713,2380,12.65,headless,16/16 cells
+headless-ollama,qwen38_27b,T18,sql-hard,1,1.0,217.8,451,2698,12.66,headless,"cols=['customer_id', 'avg_gap_days', 'paid_orders'] rows_match=True"
+headless-ollama-ctx64k,qwen38_27b,T16,long-hard,1,0.0,2367.6,8711,25739,11.32,headless,missing answers.json
+headless-ollama-ctx64k-low,qwen38_27b,T16,long-hard,1,0.0,2381.9,8741,25985,11.35,headless,missing answers.json
+headless-ollama-ctx64k-off,qwen38_27b,T16,long-hard,1,0.0,173.7,8713,979,12.03,headless,bad json: Expecting value: line 1 column 1 (char 0)
+headless-ollama-var,qwen38_27b,T01,coding,1,1.0,52.6,290,614,12.88,headless,all pass
+headless-ollama-var,qwen38_27b,T01,coding,2,1.0,41.4,290,525,12.72,headless,all pass
+headless-ollama-var,qwen38_27b,T01,coding,3,1.0,45.4,290,569,12.58,headless,all pass
+headless-ollama-var,qwen38_27b,T02,coding,1,1.0,156.4,559,1909,12.71,headless,all pass
+headless-ollama-var,qwen38_27b,T02,coding,2,1.0,133.2,559,1698,12.76,headless,all pass
+headless-ollama-var,qwen38_27b,T02,coding,3,1.0,130.4,559,1661,12.75,headless,all pass
+headless-ollama-var,qwen38_27b,T03,coding,1,1.0,43.9,301,520,12.84,headless,all pass
+headless-ollama-var,qwen38_27b,T03,coding,2,1.0,37.6,301,480,12.84,headless,all pass
+headless-ollama-var,qwen38_27b,T03,coding,3,1.0,48.6,301,621,12.82,headless,all pass
+headless-ollama-var,qwen38_27b,T04,script,1,1.0,156.4,748,1889,12.73,headless,"ok keys: ['by_region', 'month_totals', 'top_product', 'skipped_rows']"
+headless-ollama-var,qwen38_27b,T04,script,2,1.0,128.9,748,1639,12.73,headless,"ok keys: ['by_region', 'month_totals', 'top_product', 'skipped_rows']"
+headless-ollama-var,qwen38_27b,T04,script,3,1.0,125.4,748,1594,12.73,headless,"ok keys: ['by_region', 'month_totals', 'top_product', 'skipped_rows']"
+headless-ollama-var,qwen38_27b,T05,script,1,1.0,302.7,364,3781,12.66,headless,names_ok=True content_ok=True src_intact=True
+headless-ollama-var,qwen38_27b,T05,script,2,1.0,203.2,364,2572,12.7,headless,names_ok=True content_ok=True src_intact=True
+headless-ollama-var,qwen38_27b,T05,script,3,1.0,298.3,364,3773,12.66,headless,names_ok=True content_ok=True src_intact=True
+headless-ollama-var,qwen38_27b,T06,reasoning,1,1.0,92.9,422,1125,12.76,headless,"correct: ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7']"
+headless-ollama-var,qwen38_27b,T06,reasoning,2,1.0,87.7,422,1117,12.76,headless,"correct: ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7']"
+headless-ollama-var,qwen38_27b,T06,reasoning,3,1.0,82.7,422,1053,12.76,headless,"correct: ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7']"
+headless-ollama-var,qwen38_27b,T07,long-context,1,1.0,168.7,8134,1007,12.27,headless,"correct: ['q1', 'q2', 'q3', 'q4', 'q5']"
+headless-ollama-var,qwen38_27b,T07,long-context,2,1.0,403.2,8134,4886,12.12,headless,"correct: ['q1', 'q2', 'q3', 'q4', 'q5']"
+headless-ollama-var,qwen38_27b,T07,long-context,3,1.0,426.1,8134,5162,12.12,headless,"correct: ['q1', 'q2', 'q3', 'q4', 'q5']"
+headless-ollama-var,qwen38_27b,T08,instruction,1,1.0,206.5,339,2577,12.71,headless,all pass
+headless-ollama-var,qwen38_27b,T08,instruction,2,1.0,120.6,339,1537,12.76,headless,all pass
+headless-ollama-var,qwen38_27b,T08,instruction,3,1.0,183.1,339,2337,12.77,headless,all pass
+headless-ollama-var,qwen38_27b,T09,korean,1,1.0,514.4,508,6421,12.62,headless,all pass
+headless-ollama-var,qwen38_27b,T09,korean,2,0.8,781.7,508,9757,12.49,headless,fail: length
+headless-ollama-var,qwen38_27b,T09,korean,3,1.0,553.3,508,6868,12.42,headless,all pass
+headless-ollama-var,qwen38_27b,T10,script,1,1.0,260.4,1037,3133,12.56,headless,"ok keys: ['total', 'status_counts', 'top_ip', 'p95_latency_ms', 'error_rate_pct', 'malformed']"
+headless-ollama-var,qwen38_27b,T10,script,2,1.0,236.3,1037,2962,12.54,headless,"ok keys: ['total', 'status_counts', 'top_ip', 'p95_latency_ms', 'error_rate_pct', 'malformed']"
+headless-ollama-var,qwen38_27b,T10,script,3,1.0,162.1,1037,2053,12.68,headless,"ok keys: ['total', 'status_counts', 'top_ip', 'p95_latency_ms', 'error_rate_pct', 'malformed']"
+headless-ollama-var,qwen38_27b,T11,sql,1,1.0,42.5,400,491,12.8,headless,"cols=['city', 'total_amount', 'order_count'] rows_match=True"
+headless-ollama-var,qwen38_27b,T11,sql,2,1.0,31.7,400,395,12.51,headless,"cols=['city', 'total_amount', 'order_count'] rows_match=True"
+headless-ollama-var,qwen38_27b,T11,sql,3,1.0,26.0,400,328,12.67,headless,"cols=['city', 'total_amount', 'order_count'] rows_match=True"
+headless-ollama-var,qwen38_27b,T12,coding-hard,1,0.0,476.8,463,5853,12.4,headless,grader error: TypeError: unsupported operand type(s) for |: 'type' and 'type'
+headless-ollama-var,qwen38_27b,T12,coding-hard,2,1.0,387.2,463,4826,12.47,headless,all pass
+headless-ollama-var,qwen38_27b,T12,coding-hard,3,1.0,519.9,463,6525,12.55,headless,all pass
+headless-ollama-var,qwen38_27b,T13,coding-hard,1,1.0,141.1,390,1746,12.75,headless,all pass
+headless-ollama-var,qwen38_27b,T13,coding-hard,2,1.0,130.2,390,1657,12.75,headless,all pass
+headless-ollama-var,qwen38_27b,T13,coding-hard,3,1.0,138.2,390,1758,12.74,headless,all pass
+headless-ollama-var,qwen38_27b,T14,coding-hard,1,1.0,111.5,359,1375,12.76,headless,all pass
+headless-ollama-var,qwen38_27b,T14,coding-hard,2,1.0,161.8,359,2057,12.73,headless,all pass
+headless-ollama-var,qwen38_27b,T14,coding-hard,3,1.0,120.0,359,1528,12.75,headless,all pass
+headless-ollama-var,qwen38_27b,T15,script-hard,1,1.0,482.1,1054,5913,12.55,headless,"{'months': True, 'largest_expense': True, 'invalid_rows': True}"
+headless-ollama-var,qwen38_27b,T15,script-hard,2,1.0,591.8,1054,7396,12.5,headless,"{'months': True, 'largest_expense': True, 'invalid_rows': True}"
+headless-ollama-var,qwen38_27b,T15,script-hard,3,1.0,622.2,1054,7770,12.49,headless,"{'months': True, 'largest_expense': True, 'invalid_rows': True}"
+headless-ollama-var,qwen38_27b,T17,logic-hard,1,1.0,327.5,713,4044,12.63,headless,16/16 cells
+headless-ollama-var,qwen38_27b,T17,logic-hard,2,1.0,250.9,713,3174,12.66,headless,16/16 cells
+headless-ollama-var,qwen38_27b,T17,logic-hard,3,1.0,360.8,713,4549,12.61,headless,16/16 cells
+headless-ollama-var,qwen38_27b,T18,sql-hard,1,1.0,98.3,451,1194,12.76,headless,"cols=['customer_id', 'avg_gap_days', 'paid_orders'] rows_match=True"
+headless-ollama-var,qwen38_27b,T18,sql-hard,2,1.0,279.1,451,3532,12.66,headless,"cols=['customer_id', 'avg_gap_days', 'paid_orders'] rows_match=True"
+headless-ollama-var,qwen38_27b,T18,sql-hard,3,1.0,119.4,451,1519,12.74,headless,"cols=['customer_id', 'avg_gap_days', 'paid_orders'] rows_match=True"

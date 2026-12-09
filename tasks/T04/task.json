@@ -1,0 +1,8 @@
+{
+ "id": "T04",
+ "category": "script",
+ "title": "매출 집계 CLI",
+ "files": [
+  "report.py"
+ ]
+}
