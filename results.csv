@@ -1,4 +1,7 @@
 env,model,task,category,rep,score,wall_s,tokens_in,tokens_out,decode_tok_s,harness,detail
+aerogravity,nemotron3,T12,coding-hard,1,0.0,,,,,,missing calc.py
+aerogravity,qwen38_27b,T01,coding,1,0.0,308.7,,,,agent,missing solution.py
+aerogravity,qwen38_27b,T12,coding-hard,1,0.0,,,,,,missing calc.py
 claude-cli,sonnet55,T01,coding,1,1.0,5.8,47720,477,,agent,all pass
 claude-cli,sonnet55,T02,coding,1,1.0,8.6,72661,1074,,agent,all pass
 claude-cli,sonnet55,T03,coding,1,1.0,5.8,47779,550,,agent,all pass
@@ -70,7 +73,7 @@ headless-api-var,nemotron3,T11,sql,1,1.0,11.6,417,493,42.32,headless,"cols=['cit
 headless-api-var,nemotron3,T11,sql,2,1.0,6.2,417,452,72.39,headless,"cols=['city', 'total_amount', 'order_count'] rows_match=True"
 headless-api-var,nemotron3,T11,sql,3,1.0,5.9,417,420,70.84,headless,"cols=['city', 'total_amount', 'order_count'] rows_match=True"
 headless-api-var,nemotron3,T12,coding-hard,1,1.0,126.0,477,5768,45.79,headless,all pass
-headless-api-var,nemotron3,T12,coding-hard,2,0.0,166.2,477,10349,62.26,headless,forbidden eval/exec
+headless-api-var,nemotron3,T12,coding-hard,2,1.0,166.2,477,10349,62.26,headless,all pass
 headless-api-var,nemotron3,T12,coding-hard,3,1.0,271.7,477,14558,53.58,headless,all pass
 headless-api-var,nemotron3,T13,coding-hard,1,1.0,19.2,410,1013,52.72,headless,all pass
 headless-api-var,nemotron3,T13,coding-hard,2,1.0,21.1,410,1597,75.72,headless,all pass

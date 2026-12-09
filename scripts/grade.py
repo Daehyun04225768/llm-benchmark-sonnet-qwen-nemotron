@@ -268,10 +268,23 @@ def t11(ans):
     return s, f"cols={cols} rows_match={got == exp}"
 
 
+def forbidden_calls(src):
+    """주석·문자열은 무시하고 AST 에서 eval/exec/compile(내장) 호출과 literal_eval 참조만 탐지. 구문 오류면 정규식 대체."""
+    import ast
+    try: tree = ast.parse(src)
+    except SyntaxError:
+        return bool(re.search(r"(?<![\w.])(eval|exec|compile)\s*\(|\bliteral_eval\b", src))
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in ("eval", "exec", "compile"): return True
+        if isinstance(n, ast.Attribute) and n.attr == "literal_eval": return True
+        if isinstance(n, ast.Name) and n.id == "literal_eval": return True
+    return False
+
+
 def t12(ans):
     if (r := missing(ans, "calc.py")): return r
     src = (ans / "calc.py").read_text(encoding="utf-8")
-    if re.search(r"(?<![\w.])(eval|exec|compile)\s*\(|\bliteral_eval\b", src): return 0.0, "forbidden eval/exec"
+    if forbidden_calls(src): return 0.0, "forbidden eval/exec"
     E = load(ans / "calc.py").evaluate
 
     def raises(x, exc):
