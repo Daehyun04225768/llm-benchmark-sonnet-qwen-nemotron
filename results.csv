@@ -1,5 +1,7 @@
 env,model,task,category,rep,score,wall_s,tokens_in,tokens_out,decode_tok_s,harness,detail
-aerogravity,qwen38_27b,T01,coding,1,0.0,308.7,,,,agent,missing solution.py
+aerogravity,qwen38_27b,T01,coding,1,0.0,231.0,,,,agent,missing solution.py
+aerogravity,qwen38_27b,T02,coding,1,0.0,151.1,,,,agent,"grader error: SyntaxError: invalid syntax (fixed.py, line 1)"
+aerogravity,qwen38_27b,T03,coding,1,0.0,79.0,,,,agent,"grader error: IndentationError: expected an indented block (lru.py, line 12)"
 claude-cli,sonnet55,T01,coding,1,1.0,5.8,47720,477,,agent,all pass
 claude-cli,sonnet55,T02,coding,1,1.0,8.6,72661,1074,,agent,all pass
 claude-cli,sonnet55,T03,coding,1,1.0,5.8,47779,550,,agent,all pass
