@@ -1,7 +1,5 @@
 env,model,task,category,rep,score,wall_s,tokens_in,tokens_out,decode_tok_s,harness,detail
-aerogravity,nemotron3,T12,coding-hard,1,0.0,,,,,,missing calc.py
 aerogravity,qwen38_27b,T01,coding,1,0.0,308.7,,,,agent,missing solution.py
-aerogravity,qwen38_27b,T12,coding-hard,1,0.0,,,,,,missing calc.py
 claude-cli,sonnet55,T01,coding,1,1.0,5.8,47720,477,,agent,all pass
 claude-cli,sonnet55,T02,coding,1,1.0,8.6,72661,1074,,agent,all pass
 claude-cli,sonnet55,T03,coding,1,1.0,5.8,47779,550,,agent,all pass

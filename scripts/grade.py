@@ -422,9 +422,13 @@ def t15(ans):
     exp = dg.expected_ledger(text, dg.RATES)
 
     def months_ok():
-        g = got.get("months", {})
-        return isinstance(g, dict) and set(g) == set(exp["months"]) and all(abs(g[k] - exp["months"][k]) <= 1 for k in g)
-    res = {"months": months_ok(), "largest_expense": got.get("largest_expense") == exp["largest_expense"], "invalid_rows": got.get("invalid_rows") == exp["invalid_rows"]}
+        g = got.get("months", {}) if isinstance(got, dict) else {}
+        return isinstance(g, dict) and set(g) == set(exp["months"]) and all(isinstance(g[k], int) and not isinstance(g[k], bool) and g[k] == exp["months"][k] for k in g)
+    if not isinstance(got, dict): return 0.0, "output is not a JSON object"
+    def safe(f):
+        try: return bool(f())
+        except Exception: return False
+    res = {"months": safe(months_ok), "largest_expense": safe(lambda: got.get("largest_expense") == exp["largest_expense"]), "invalid_rows": safe(lambda: got.get("invalid_rows") == exp["invalid_rows"])}
     return sum(res.values()) / 3, f"{res}"
 
 
@@ -433,7 +437,12 @@ def t16(ans):
     try: a = jload(ans, "answers.json")
     except Exception as e: return 0.0, f"bad json: {e}"
     exp, _ = dg.events_answers(dg.gen_events(3))
-    ok = [k for k in exp if str(a.get(k)).strip() == str(exp[k])]
+    if not isinstance(a, dict): return 0.0, "answers.json is not an object"
+    def same(k):
+        v, e = a.get(k), exp[k]
+        if isinstance(e, int): return isinstance(v, int) and not isinstance(v, bool) and v == e
+        return isinstance(v, str) and v.strip() == str(e)
+    ok = [k for k in exp if same(k)]
     return len(ok) / 5, f"correct: {ok}"
 
 
@@ -442,22 +451,27 @@ def t17(ans):
     try: sol = jload(ans, "answers.json")["solution"]
     except Exception as e: return 0.0, f"bad json: {e}"
     exp = dg.puzzle()["solution"]; n = 0
+    if not isinstance(sol, list) or len(sol) != 4: return 0.0, "solution must be a list of exactly 4 houses"
     for i in range(4):
         for k in dg.ATTR:
-            try: n += sol[i][k] == exp[i][k]
+            try: n += (set(sol[i]) == set(dg.ATTR)) and sol[i][k] == exp[i][k]
             except Exception: pass
     return n / 16, f"{n}/16 cells"
 
 
 def t18(ans):
     if (r := missing(ans, "query.sql")): return r
-    q = (ans / "query.sql").read_text(encoding="utf-8").strip().rstrip(";")
+    q = (ans / "query.sql").read_text(encoding="utf-8")
+    q = re.sub(r"(?s)/\*.*?\*/", " ", q); q = re.sub(r"(?m)--[^\n]*", " ", q); q = q.strip().rstrip(";").strip()
     if not re.match(r"(?is)^\s*(with|select)\b", q): return 0.0, "not a SELECT"
     c = dg.gen_db(11); exp = c.execute(dg.REF_SQL2).fetchall()
     try:
-        c.execute("PRAGMA query_only=ON"); cur = c.execute(q); got = cur.fetchall(); cols = [x[0] for x in cur.description]
+        import time; t0 = time.time()
+        c.set_progress_handler(lambda: 1 if time.time() - t0 > 20 else 0, 10000)
+        c.execute("PRAGMA query_only=ON"); cur = c.execute(q); got = cur.fetchmany(50); cols = [x[0] for x in cur.description]
     except Exception as e: return 0.0, f"sql error: {e}"
-    same = len(got) == len(exp) and all(g[0] == e[0] and abs(g[1] - e[1]) < 0.011 and g[2] == e[2] for g, e in zip(got, exp))
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    same = len(got) == len(exp) and all(len(g) == 3 and g[0] == e[0] and num(g[1]) and abs(g[1] - e[1]) < 1e-6 and g[2] == e[2] for g, e in zip(got, exp))
     return 0.2 * (cols == ["customer_id", "avg_gap_days", "paid_orders"]) + 0.8 * same, f"cols={cols} rows_match={same}"
 
 
@@ -478,5 +492,8 @@ if __name__ == "__main__":
     flt = sys.argv[1] if len(sys.argv) > 1 else ""
     for rep in sorted((ROOT / "runs").glob("*/*/T*/rep*")):
         if flt in str(rep.relative_to(ROOT / "runs")):
+            if rep.parts[-4] == "aerogravity":  # 수동 환경: 실행 완료(wall_s 기록)된 rep 만 채점
+                m = json.loads((rep / "meta.json").read_text(encoding="utf-8"))
+                if "wall_s" not in m: continue
             s, d = grade_dir(rep)
             print(f"{rep.relative_to(ROOT / 'runs')}: {s:.2f}  {d}")
