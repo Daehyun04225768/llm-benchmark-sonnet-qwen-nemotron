@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonnet 5.5 · Qwen3.8:27b · Nemotron 3 Ultra 벤치마크</title>
+<style>
+:root{--ink:#1a1a1a;--sub:#666;--line:#e3e3e3;--bg:#fff;--card:#f7f7f5;--s:#6a4ce2;--q:#257de0;--n:#f47230}
+*{box-sizing:border-box}
+body{margin:0;background:#efefec;color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.55}
+.page{max-width:900px;margin:24px auto;background:var(--bg);padding:36px 40px;border-radius:6px}
+h1{font-size:24px;font-weight:600;margin:0 0 4px}
+h2{font-size:16px;font-weight:600;margin:28px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.meta{color:var(--sub);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.card{background:var(--card);border-radius:8px;padding:12px 14px;font-size:13px}
+.card b{display:block;font-size:14px;margin-bottom:3px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.common{font-size:12px;color:var(--sub);margin-top:8px}
+.row{display:grid;grid-template-columns:120px 1fr 70px;align-items:center;gap:10px;margin:6px 0;font-size:13px}
+.track{background:#f0f0ee;border-radius:4px;height:22px}
+.fill{height:22px;border-radius:4px}
+.val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.cap{font-size:12px;color:var(--sub);margin:2px 0 4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.heat{display:grid;grid-template-columns:48px repeat(3,1fr);gap:2px;font-size:12px}
+.heat div{padding:4px 0;text-align:center;border-radius:3px}
+.heat .h{color:var(--sub)}
+.heat .t{color:var(--sub);text-align:left}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:var(--card);text-align:left;padding:6px 8px;font-weight:600;border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{white-space:nowrap;font-weight:600}
+.lv{white-space:nowrap}
+.note{font-size:12px;color:var(--sub);margin:6px 0}
+ul{margin:6px 0;padding-left:18px;font-size:13px}
+footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+@media print{body{background:#fff}.page{margin:0;padding:14mm;max-width:none;border-radius:0}h2{break-after:avoid}table,.heat,.cards{break-inside:avoid}}
+@media (max-width:640px){.page{padding:20px}.cards,.two{grid-template-columns:1fr}.row{grid-template-columns:96px 1fr 60px}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Sonnet 5.5 · Qwen3.8:27b · Nemotron 3 Ultra 벤치마크</h1>
+<div class="meta">작성자: 수성대학교 이대현 &nbsp;|&nbsp; 작성일: 2026-12-10 &nbsp;|&nbsp; 18개 과제, 숨김 데이터 기반 자동 채점</div>
+
+<h2>1. 실험 조건</h2>
+<div class="cards">
+  <div class="card"><b><span class="sw" style="background:var(--s)"></span>Sonnet 5.5</b>에이전트(claude -p)<br>도구·코드 실행 가능<br>클라우드</div>
+  <div class="card"><b><span class="sw" style="background:var(--q)"></span>Qwen3.8:27b</b>텍스트 전용, 로컬 Ollama<br>Q4_K_M · temp 0 · ctx 32K<br>thinking medium</div>
+  <div class="card"><b><span class="sw" style="background:var(--n)"></span>Nemotron 3 Ultra</b>텍스트 전용, OpenRouter 무료<br>temp 0<br>API</div>
+</div>
+<div class="common">공통: 과제당 1회(temp 0), Mac mini M4 Pro 64GB, 채점기는 정답 풀이로 18/18 검증. 분산은 temp 0.6에서 17과제 × 3회(T16 제외)를 별도 측정.</div>
+
+<h2>2. 결과</h2>
+<div class="two">
+<div>
+  <div class="cap">평균 점수 (0~1)</div>
+  <div class="row"><span>Sonnet 5.5</span><div class="track"><div class="fill" style="width:100%;background:var(--s)"></div></div><span class="val">1.00</span></div>
+  <div class="row"><span>Qwen3.8:27b</span><div class="track"><div class="fill" style="width:94%;background:var(--q)"></div></div><span class="val">0.94</span></div>
+  <div class="row"><span>Nemotron 3</span><div class="track"><div class="fill" style="width:90%;background:var(--n)"></div></div><span class="val">0.90</span></div>
+</div>
+<div>
+  <div class="cap">평균 소요 시간 (초, 짧을수록 좋음)</div>
+  <div class="row"><span>Sonnet 5.5</span><div class="track"><div class="fill" style="width:4%;background:var(--s)"></div></div><span class="val">10.5</span></div>
+  <div class="row"><span>Nemotron 3</span><div class="track"><div class="fill" style="width:39%;background:var(--n)"></div></div><span class="val">102</span></div>
+  <div class="row"><span>Qwen3.8:27b</span><div class="track"><div class="fill" style="width:100%;background:var(--q)"></div></div><span class="val">263</span></div>
+</div>
+</div>
+
+<div style="margin-top:14px">
+  <div class="cap">분산 측정: temp 0.6, 51회씩 만점 비율</div>
+  <div class="row"><span>Qwen3.8:27b</span><div class="track"><div class="fill" style="width:96%;background:var(--q)"></div></div><span class="val">96%</span></div>
+  <div class="row"><span>Nemotron 3</span><div class="track"><div class="fill" style="width:80%;background:var(--n)"></div></div><span class="val">80%</span></div>
+  <div class="note">평균 점수는 Qwen 0.976, Nemotron 0.844입니다. Sonnet은 분산을 측정하지 않았습니다.</div>
+</div>
+
+<h2>3. 과제별 점수</h2>
+<div class="heat" id="heat"></div>
+<div class="note">진한 칸 = 만점, 연한 칸 = 감점. T16은 Sonnet만 풀었습니다(코드를 직접 실행). Qwen·Nemotron은 컨텍스트, thinking 수준, 출력 한도를 바꿔도 풀지 못했습니다.</div>
+
+<h2>4. 과제 개요 (T01~T18)</h2>
+<table>
+<tr><th>과제</th><th>유형</th><th>무엇을 시켰나</th><th>평가 포인트</th><th>난이도</th></tr>
+<tr><td>T01 구간 병합</td><td>코딩</td><td><code>merge_intervals</code> 구현 (맞닿는 구간도 병합, 입력 불변)</td><td>경계 조건, 원본 비변경</td><td class="lv">쉬움</td></tr>
+<tr><td>T02 버그 수정</td><td>코딩</td><td>docstring과 다르게 동작하는 함수의 버그를 모두 고쳐 전체 파일 저장</td><td>버그 찾기, 시그니처 유지</td><td class="lv">쉬움</td></tr>
+<tr><td>T03 LRU 캐시</td><td>코딩</td><td><code>get</code>/<code>put</code>/<code>__len__</code>을 가진 <code>LRUCache</code></td><td>최근 사용 갱신, 용량 초과 제거</td><td class="lv">쉬움</td></tr>
+<tr><td>T04 매출 집계</td><td>스크립트</td><td>CSV로 지역·월별 매출, 최다 상품, 누락 행 수를 JSON 출력</td><td>파일 입출력, 빈 값 처리</td><td class="lv">보통</td></tr>
+<tr><td>T05 파일 정리</td><td>스크립트</td><td>하위 파일을 확장자 폴더로 복사, 이름 소문자화, 충돌 시 <code>_1</code>, <code>_2</code></td><td>규칙 많은 명세, 원본 보존</td><td class="lv">보통</td></tr>
+<tr><td>T06 수리·논리</td><td>추론</td><td>7문항 (배수 합, 조합, 나머지, 평균 속력, 시계 각도, 피보나치, 0의 개수)</td><td>계산 정확도</td><td class="lv">보통</td></tr>
+<tr><td>T07 긴 문서 질의</td><td>긴 문맥</td><td>긴 문서에서 코드·날짜·금액·이름 등 5개 항목 추출</td><td>긴 입력에서 정보 찾기</td><td class="lv">보통</td></tr>
+<tr><td>T08 형식 제약</td><td>지시 이행</td><td>키 3개, 글자 수, 항목 5개의 첫 글자가 모두 다름, "그리고" 금지</td><td>제약 동시 만족</td><td class="lv">보통</td></tr>
+<tr><td>T09 한국어 요약</td><td>한국어</td><td>소제목 3개, 소제목당 2~3문장, 300~500자, 핵심 용어 5개 포함</td><td>한국어 분량·구조 제어</td><td class="lv">보통</td></tr>
+<tr><td>T10 로그 분석</td><td>스크립트</td><td>접근 로그에서 상태 코드 집계, 상위 IP, p95 지연, 오류 줄 수</td><td>파싱, nearest-rank 백분위</td><td class="lv">보통</td></tr>
+<tr><td>T11 SQL</td><td>SQL</td><td>2025년 paid 주문의 도시별 상위 3개 합계 쿼리</td><td>조인·집계·정렬</td><td class="lv">쉬움</td></tr>
+<tr><td>T12 수식 계산기</td><td>어려운 코딩</td><td><code>eval</code> 없이 사칙연산·<code>**</code>·단항 부호·괄호 파서 구현</td><td>우선순위, 우결합, 예외 처리</td><td class="lv">어려움</td></tr>
+<tr><td>T13 양쪽 정렬</td><td>어려운 코딩</td><td>단어를 줄에 탐욕 배치하고 공백을 균등 분배</td><td>공백 분배 규칙, 마지막 줄</td><td class="lv">어려움</td></tr>
+<tr><td>T14 작업 계획</td><td>어려운 코딩</td><td>사전순 최소 위상정렬과 임계경로 길이, 순환·누락 선행은 <code>ValueError</code></td><td>알고리즘 두 가지</td><td class="lv">어려움</td></tr>
+<tr><td>T15 가계부 집계</td><td>어려운 스크립트</td><td>따옴표·줄바꿈 CSV, 날짜 3형식, 괄호 음수, 환율 환산</td><td>입력 변형이 많은 파서</td><td class="lv">매우 어려움</td></tr>
+<tr><td>T16 인사 로그 추적</td><td>어려운 긴 문맥</td><td>순서가 뒤섞인 입퇴사·이동 로그를 시간순으로 처리해 5문항 답</td><td>긴 로그를 정확히 계산</td><td class="lv">매우 어려움</td></tr>
+<tr><td>T17 논리 퍼즐</td><td>어려운 논리</td><td>집 4채의 이름·색·동물·음료를 단서로 유일해 찾기</td><td>제약 추론</td><td class="lv">어려움</td></tr>
+<tr><td>T18 윈도우 함수 SQL</td><td>어려운 SQL</td><td>고객별 연속 주문 간 평균 일수 간격 (3건 이상)</td><td><code>julianday</code>, 윈도우 함수</td><td class="lv">어려움</td></tr>
+</table>
+<div class="note">구성: T01~T11은 기본 과제, T12~T18은 모델 간 차이를 드러내려고 추가한 어려운 과제입니다. 난이도는 실제 결과 기준의 대략적 표시입니다. 코드는 숨겨 둔 다른 데이터로 직접 실행해 채점하며, 일부 과제는 항목별 부분 점수가 있습니다.</div>
+
+<h2>5. 해석 시 유의</h2>
+<ul>
+<li><b>정확도</b>: Sonnet(에이전트) &gt; Qwen3.8 &gt; Nemotron. 안정성은 Qwen이 가장 좋고, Nemotron은 출력 형식 위반과 반복 오답(T15 전각 숫자)이 잦습니다.</li>
+<li><b>하네스 차이</b>: Sonnet은 코드를 실행하는 에이전트이고 나머지는 텍스트 전용이라, 점수 차이에 모델 지능과 도구 유무가 섞여 있습니다.</li>
+<li><b>속도</b>: Qwen은 로컬 약 12.6 tok/s라 느리지만 비용이 없습니다. Nemotron 시간에는 무료 API의 지연 변동이 포함됩니다.</li>
+<li><b>단일 실행</b>: temp 0 결과는 과제당 1회이며, Sonnet의 temperature는 제어하지 않았습니다.</li>
+<li><b>범위 밖</b>: Aerogravity 앱에서의 결과는 이 장에 넣지 않았습니다(별도 보고서).</li>
+</ul>
+
+<footer>
+<span>작성자: 수성대학교 이대현</span>
+<span>2026-12-10 · 원자료: results.csv, REPORT_FULL.md</span>
+</footer>
+</div>
+
+<script>
+var S=['Sonnet 5.5','Qwen3.8','Nemotron'],C=['#6a4ce2','#257de0','#f47230'];
+var sc={T01:[1,1,1],T02:[1,1,1],T03:[1,1,1],T04:[1,1,1],T05:[1,1,1],T06:[1,1,1],T07:[1,1,.8],T08:[1,1,1],T09:[1,1,1],T10:[1,1,1],T11:[1,1,1],T12:[1,1,1],T13:[1,1,1],T14:[1,1,1],T15:[1,1,.33],T16:[1,0,0],T17:[1,1,1],T18:[1,1,1]};
+var g=document.getElementById('heat');
+['',S[0],S[1],S[2]].forEach(function(h){var d=document.createElement('div');d.className='h';d.textContent=h;g.appendChild(d)});
+Object.keys(sc).forEach(function(k){
+  var l=document.createElement('div');l.className='t';l.textContent=k;g.appendChild(l);
+  sc[k].forEach(function(v,i){
+    var d=document.createElement('div');
+    d.style.background=C[i];d.style.opacity=v===1?1:(v===0?0.14:0.45);
+    d.style.color=v===1?'#fff':'#1a1a1a';
+    d.textContent=(v===1?'1':(v===0?'0':v.toFixed(2)));
+    g.appendChild(d);
+  });
+});
+</script>
+</body>
+</html>
