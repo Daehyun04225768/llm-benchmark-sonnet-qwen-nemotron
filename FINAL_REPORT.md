@@ -112,3 +112,27 @@
 - `runs/smoke-claude` 삭제(수동)
 
 상세 표: `report.md`, 원자료: `results.csv`, 환경: `ENVIRONMENT.md`
+
+## 7-4. 수정본(Aerogravity fix 사본) 18과제 전체 재측정
+
+- 조건: `patched/Aerogravity-fix.app`(repeat_penalty 1.0, repeat_last_n 제거, abort 수정), thinking off, qwen3.8:27b-q4_K_M, 실앱 UI, 과제당 1회, rep 폴더 내 승인만 허용(폴더 밖 실행 1회 거부)
+- 환경 ID: `aerogravity-fix18`
+
+| 구분 | 18과제 평균 |
+|---|---|
+| 직접 호출 | 0.944 |
+| **Aerogravity 수정본** | **0.760** |
+| Aerogravity 원본 | 0.056 |
+| 원본 + thinking low | 0.022 |
+
+| 과제 | 점수 | 과제 | 점수 | 과제 | 점수 |
+|---|---|---|---|---|---|
+| T01 | 1.00 | T07 | 0.80 | T13 | 1.00 |
+| T02 | 1.00 | T08 | 1.00 | T14 | 0.38 |
+| T03 | 1.00 | T09 | 0.60 | T15 | 0.33 |
+| T04 | 1.00 | T10 | 1.00 | T16 | 0.80 |
+| T05 | 0.10 | T11 | 1.00 | T17 | 1.00 |
+| T06 | 0.43 | T12 | 0.25 | T18 | 1.00 |
+
+- 해석: 반복 페널티 수정만으로 0.056 → 0.760 (원인 가설 실증). 직접 호출 대비 잔여 격차 0.18은 degeneration이 아닌 일반 코드 오류(T05 확장자 누락, T12 파싱 ValueError, T14 KeyError, T15 집계) 위주.
+- 주의: 1회 측정이라 편차 큼 (T12: 0.00/1.00/0.25, T14: 1.00/0.38 등 반복 실행에서 변동). 잔여 격차의 thinking off·temperature 영향은 미검증.
