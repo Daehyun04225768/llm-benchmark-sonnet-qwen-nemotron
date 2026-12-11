@@ -19,7 +19,7 @@ for t in (all_tasks() if a.tasks == "all" else a.tasks.split(",")):
         mf = d / "meta.json"; meta = json.loads(mf.read_text())
         if meta.get("done") and not a.force:
             print("skip", d.relative_to(ROOT)); continue
-        cmd = ["node", str(Path(__file__).parent / "aero_headless.js"), "--rep", str(d), "--model", a.model, "--order", a.order,
+        cmd = ["node", str(Path(__file__).parent / "aero_headless.cjs"), "--rep", str(d), "--model", a.model, "--order", a.order,
                "--out", a.out, "--timeout", str(a.timeout)]
         for c in a.cfg: cmd += ["--cfg", c]
         t0 = time.time()
@@ -27,6 +27,8 @@ for t in (all_tasks() if a.tasks == "all" else a.tasks.split(",")):
         line = (r.stdout.strip().splitlines() or ["{}"])[-1]
         try: res = json.loads(line)
         except Exception: res = {"error": (r.stderr or r.stdout)[-300:]}
-        meta.update(res, harness="aerogravity-headless", model_id=a.model, cfg=a.cfg, order=a.order, done=True, wall_s=round(time.time() - t0, 1))
+        ok = r.returncode == 0 and isinstance(res, dict) and "wall_s" in res and not (res.get("error") and not (d / "headless_trace.json").exists())
+        if not ok: res = {**res, "error": res.get("error") or (r.stderr or r.stdout)[-300:] or f"exit {r.returncode}"}
+        meta.update(res, harness="aerogravity-headless", model_id=a.model, cfg=a.cfg, order=a.order, done=ok, wall_s=round(time.time() - t0, 1))
         mf.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
         print(d.relative_to(ROOT), {x: res.get(x) for x in ("wall_s", "aborted", "error", "denied")}, flush=True)
