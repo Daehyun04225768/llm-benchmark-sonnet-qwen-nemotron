@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 .codex-reviews/
 node_modules/
+scripts/node_modules/
