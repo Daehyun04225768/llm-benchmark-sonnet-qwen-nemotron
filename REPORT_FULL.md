@@ -320,6 +320,7 @@ Claude Sonnet 5.5 · Nemotron 3 Ultra (Free) · Qwen3.8:27b, 그리고 Aerogravi
 2. **어려운 과제**: 텍스트 전용 환경에서는 Qwen·Nemotron 모두 T16에 실패했습니다. 이 격차는 코드 실행 도구의 유무에서 옵니다.
 3. **Aerogravity**: 같은 Qwen이 직접 호출에서 0.944, 앱에서 0.056(thinking low 0.022)이었습니다. 앱의 `repeat_penalty` 1.3이 주된 원인이며, 이 값만 1.0으로 바꾸면 5과제 평균이 0.00에서 0.76으로 올랐습니다.
 4. **남은 격차**: 0.76 대 1.00은 thinking off와 temperature 미지정 등 설정 차이로 추정됩니다. 원인 상세와 수정안은 별도 문서(`AEROGRAVITY_ANALYSIS_AND_FIX.md`)에 정리했습니다.
+5. **모델별 앱 구조(12절)**: Sonnet 1.000/1.000, Nemotron 0.896→0.952, Gemma4 0.763(직접, thinking off)→0.556(현재)→0.825(thinking off 적용). API 모델은 앱 구조가 점수를 떨어뜨리지 않고, 로컬 모델은 thinking·샘플링 설정이 격차의 원인입니다.
 
 ---
 
@@ -329,10 +330,92 @@ Claude Sonnet 5.5 · Nemotron 3 Ultra (Free) · Qwen3.8:27b, 그리고 Aerogravi
 |---|---|
 | Aerogravity 사본으로 나머지 13과제 재측정 | 미실행 (필요 시 API 재현 A/B로 먼저 확장 권장) |
 | Aerogravity T01~T04 (승인 규칙 통일 재측정) | 미실행 |
-| Nemotron을 Aerogravity에서 실행 | 미실행 (`aerogravity.openrouter.defaultModel` 변경 승인 필요) |
+| Nemotron을 Aerogravity에서 실행 | 완료 (12절, 헤드리스 실행기, 0.952) |
 | Sonnet 분산 측정 | 미실행 |
 | LM Studio 엔진 비교 | 미실행 |
 | `runs/smoke-claude` 삭제 | 수동 |
+
+---
+
+## 12. 모델별 앱 구조 대 직접 호출 (헤드리스 실행기, 18과제, 과제당 1회)
+
+### 12.1 측정 방법
+- 앱 구조: `scripts/aero_headless.cjs`가 Aerogravity의 실제 에이전트 코드(`AgentSession`, `ToolExecutor`, `FileTools`, `TerminalTools`, `ApprovalManager`)를 `vscode` 스텁 위에서 실행합니다. UI와 웹뷰는 거치지 않습니다.
+- 승인 정책: rep 폴더 안은 자동 승인, 요약에 "벗어날/워크스페이스 밖/outside"가 있으면 거부하고 기록합니다.
+- 직접 호출: `scripts/run_headless.py`(Ollama 네이티브 또는 OpenRouter 호환 API, 텍스트 전용). Sonnet 직접 호출은 OpenRouter 순수 API(`anthropic/claude-sonnet-5.5`)로 새로 측정했습니다. 기존 1.000은 Claude Code CLI 방식이라 기준이 달랐습니다.
+- Qwen 검증: 같은 8과제에서 헤드리스 평균 0.71, GUI 평균 0.49. T11, T05, T15, T06은 점수가 같았고 T09, T12, T14, T16은 헤드리스가 높았습니다. 헤드리스는 상대 비교용이며 GUI와 절대 점수가 ±0.2 정도 다를 수 있습니다.
+
+### 12.2 종합
+
+| 모델 | 직접 호출 | 앱 구조 | 비고 |
+|---|---|---|---|
+| Sonnet 5.5 (OpenRouter) | 1.000 | 1.000 | 18과제 모두 만점, 오류·승인 거부 없음 |
+| Nemotron 3 Ultra Free | 0.896 | 0.952 | 앱이 +0.056 |
+| Gemma4 26b | 0.763 (thinking off) / 0.444 (기본) | 0.556 (현재 코드) / 0.825 (thinking off 적용) | 현재 코드가 직접 호출(off)보다 -0.207 |
+| Qwen3.8 27b | 0.944 | 0.760 (수정 후, GUI) | 원본 0.056 |
+
+- API 모델(Sonnet, Nemotron)은 앱 구조가 점수를 떨어뜨리지 않았습니다.
+- 앱 구조가 직접 호출에 못 미친 경우는 로컬 모델(Qwen, Gemma4 현재 코드)뿐입니다.
+
+### 12.3 Nemotron (앱 구조 0.952)
+- 만점 16과제. 낮은 과제: T15 0.33(월별 집계·잘못된 행 처리 오류), T16 0.80.
+- 직접 호출에서 낮았던 T07 0.8, T16 0.0이 앱에서는 각각 1.0, 0.8입니다.
+- 승인 거부 T03, T13, T14, T17 각 1건(기록만, 실행 안 함).
+- 환경 ID: `aerogravity-headless-or`, 라벨 `nemotron_ultra`.
+
+### 12.4 Sonnet 5.5 (앱 구조 1.000, 직접 호출 1.000)
+- 앱 구조 소요 6~16초/과제, 도구 호출 6~16회(T05~T15 대표 6과제 기준).
+- 직접 호출 토큰: 입력 548~17,042, 출력 166~8,119. T16이 42.5초로 가장 오래 걸렸습니다.
+- 만점이라 변별력은 낮습니다. 앱 구조의 비용은 집계하지 않았습니다.
+- 환경 ID: `aerogravity-headless-or`/`sonnet55`, `headless-api`/`sonnet55_api`.
+
+### 12.5 Gemma4 26b
+
+| 과제 | 직접(think off) | 앱 현재 | 앱+thinking off |
+|---|---|---|---|
+| T01 | 1.00 | 1.00 | 1.00 |
+| T02 | 1.00 | 0.00 | 1.00 |
+| T03 | 1.00 | 1.00 | 1.00 |
+| T04 | 1.00 | 1.00 | 1.00 |
+| T05 | 1.00 | 0.00 | 1.00 |
+| T06 | 0.86 | 1.00 | 1.00 |
+| T07 | 1.00 | 1.00 | 0.80 |
+| T08 | 0.86 | 1.00 | 1.00 |
+| T09 | 0.80 | 0.00 | 0.60 |
+| T10 | 1.00 | 0.00 | 1.00 |
+| T11 | 1.00 | 1.00 | 1.00 |
+| T12 | 0.25 | 0.00 | 0.25 |
+| T13 | 1.00 | 0.00 | 1.00 |
+| T14 | 1.00 | 0.00 | 1.00 |
+| T15 | 0.33 | 0.00 | 1.00 |
+| T16 | 0.00 | 1.00 | 0.00 |
+| T17 | 0.44 | 1.00 | 1.00 |
+| T18 | 0.20 | 1.00 | 0.20 |
+| **평균** | **0.763** | **0.556** | **0.825** |
+
+- 직접 호출 thinking 기본값은 0.444: 18과제 중 11과제가 32k 토큰 예산을 thinking에 소진해 빈 응답.
+- 앱 현재 실패 유형: T02/T05/T09/T12는 앱의 사고 폭주 차단, T13은 "생각만 하다가…" 에러, T10/T14는 `write_file` 없이 본문에만 코드 출력, T15는 산출물 채점 0.
+- 원인: `qwenThinkParam`이 `qwen`만 대상이라 Gemma4는 thinking이 켜진 채 호출됩니다. `/qwen|gemma4/i`로 넓히면 0.556 → 0.825입니다(복사본 `patched/aero-headless-gthink`에서만 측정, 원본 소스는 수정하지 않음).
+- 수정 후에도 T16 0.00, T12 0.25, T18 0.20, T09 0.60, T07 0.80은 낮습니다. 이 중 T16, T18은 수정 전보다 낮아졌고 원인은 단발 편차인지 확인하지 못했습니다.
+- 상세: `GEMMA4_FIX_HANDOFF.md`.
+
+### 12.6 Qwen temperature A/B (API 재현, 약한 6과제: T05, T12, T14, T15, T06, T09)
+
+| 조건 | 평균 |
+|---|---|
+| temperature 미지정(1.0), repeat_penalty 1.0 | 0.658 |
+| temperature 0, seed 42, repeat_penalty 1.0 | 0.705 |
+| 직접 호출 | 1.00 (6과제 모두) |
+
+- temperature 차이는 작고 과제별로 엇갈립니다. T12, T15는 두 조건 모두 낮아 temperature가 주원인은 아닙니다.
+- 잔여 격차는 에이전트 구조(약 19,000자 시스템 프롬프트, 도구, 다회전)로 추정되며 미검증입니다.
+
+### 12.7 이 절의 한계
+- 과제당 1회 측정입니다(Gemma4 T09, T12, T16, T18 등 편차 큼).
+- 헤드리스 실행기는 UI 승인창·웹뷰를 거치지 않고, 승인 콜백이 요약 문구 정규식에 의존합니다(Codex 검토 P1 지적, 미수정).
+- 앱은 temperature 미지정(모델 기본), 직접 호출은 temperature 0 조건입니다.
+- Sonnet은 대표 6과제를 먼저 측정한 뒤 나머지 12과제를 추가해 18과제를 채웠습니다.
+- Codex 검토(수동 모드, FAIL): 실패 실행을 완료로 기록하는 문제는 수정(`3ad6b92`), 나머지(rep 경계 강제, 단정 표현, 상대 경로)는 미수정.
 
 ---
 
@@ -340,7 +423,9 @@ Claude Sonnet 5.5 · Nemotron 3 Ultra (Free) · Qwen3.8:27b, 그리고 Aerogravi
 
 | 파일 | 내용 |
 |---|---|
-| `FINAL_REPORT.md` | 이전까지의 요약 보고서 (7-3절까지) |
+| `FINAL_REPORT.md` | 요약 보고서 (9절까지) |
+| `GEMMA4_FIX_HANDOFF.md` | Gemma4 수정안(개발 세션 전달용) |
+| `scripts/aero_headless.cjs`, `scripts/aero_headless_run.py` | 헤드리스 실행기 |
 | `REPORT_FULL.md` | 이 문서 |
 | `AEROGRAVITY_ANALYSIS_AND_FIX.md` | Aerogravity 성능 저하 원인과 수정안 |
 | `COMPARE.md` | 직접 호출 대 Aerogravity 과제별 표 |
