@@ -105,7 +105,7 @@ footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-si
 <div class="note">구성: T01~T11은 기본 과제, T12~T18은 모델 간 차이를 드러내려고 추가한 어려운 과제입니다. 난이도는 실제 결과 기준의 대략적 표시입니다. 코드는 숨겨 둔 다른 데이터로 직접 실행해 채점하며, 일부 과제는 항목별 부분 점수가 있습니다.</div>
 
 <h2>5. Aerogravity 앱 구조 대 직접 호출 (18과제, 1회)</h2>
-<div class="common">앱 구조 = Aerogravity의 실제 에이전트 코드를 헤드리스로 실행(파일 쓰기·명령 실행 도구 사용, rep 폴더 안만 승인). 직접 호출 = 텍스트 전용 API. Gemma4는 thinking off 기준, 앱 구조는 thinking off를 적용한 복사본(현재 앱 코드는 0.556). Qwen 앱 구조는 repeat_penalty 수정본(원본 앱 0.056).</div>
+<div class="common">앱 구조 = Aerogravity의 실제 에이전트 코드를 헤드리스로 실행(파일 쓰기·명령 실행 도구 사용, rep 폴더 안만 승인). 직접 호출 = 텍스트 전용 API. Gemma4는 thinking off 기준, 앱 구조는 thinking off를 적용한 복사본(현재 앱 코드는 0.556). Qwen 앱 구조는 repeat_penalty 수정본(원본 앱 0.056)이며 thinking off 기준입니다(thinking medium은 아래 참고).</div>
 <div class="two">
 <div>
   <div class="cap">직접 호출 평균 점수</div>
@@ -119,13 +119,14 @@ footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-si
   <div class="row"><span>Sonnet 5.5</span><div class="track"><div class="fill" style="width:100%;background:var(--s)"></div></div><span class="val">1.00</span></div>
   <div class="row"><span>Nemotron 3</span><div class="track"><div class="fill" style="width:95%;background:var(--n)"></div></div><span class="val">0.95</span></div>
   <div class="row"><span>Gemma4 26b</span><div class="track"><div class="fill" style="width:82%;background:#8a8a85"></div></div><span class="val">0.82</span></div>
-  <div class="row"><span>Qwen3.8:27b</span><div class="track"><div class="fill" style="width:76%;background:var(--q)"></div></div><span class="val">0.76</span></div>
+  <div class="row"><span>Qwen3.8:27b</span><div class="track"><div class="fill" style="width:89%;background:var(--q)"></div></div><span class="val">0.89</span></div>
+  <div class="row"><span>Qwen (thinking medium)</span><div class="track"><div class="fill" style="width:95%;background:var(--q)"></div></div><span class="val">0.95</span></div>
 </div>
 </div>
 <ul>
 <li><b>API 모델</b>(Sonnet, Nemotron): 앱 구조가 점수를 떨어뜨리지 않았습니다. Sonnet은 직접 호출도 순수 API로 새로 측정해 18과제 모두 만점입니다.</li>
 <li><b>Gemma4</b>: 현재 코드는 thinking이 켜져 0.556, thinking을 끄면 0.825로 직접 호출(0.763)을 넘습니다.</li>
-<li><b>Qwen</b>: 앱 구조가 직접 호출에 0.18 못 미칩니다(원인 일부만 규명, 나머지는 미검증).</li>
+<li><b>Qwen</b>: 헤드리스 18과제 기준 앱 구조는 thinking off 0.89, thinking medium 0.95로 직접 호출(0.94) 수준까지 올라옵니다(+0.06, 과제당 1회, 시간은 최대 약 3배). GUI 측정 0.76은 측정 방식 차이가 섞인 값입니다.</li>
 <li>헤드리스 실행기는 실제 앱(GUI)과 절대 점수가 ±0.2 정도 다를 수 있어 상대 비교용입니다. 과제당 1회 측정입니다.</li>
 </ul>
 

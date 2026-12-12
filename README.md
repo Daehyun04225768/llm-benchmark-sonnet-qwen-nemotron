@@ -22,10 +22,10 @@ Claude Sonnet 5.5, Qwen3.8:27b(로컬), Nemotron 3 Ultra Free, Gemma4 26b(로컬
 | Sonnet 5.5 (OpenRouter API) | 1.000 | 1.000 | 직접 호출은 순수 API로 새로 측정 |
 | Nemotron 3 Ultra Free | 0.896 | 0.952 | |
 | Gemma4 26b | 0.763 (thinking off) | 0.556 (현재 코드) → 0.825 (thinking off 적용) | thinking 기본값 직접 호출은 0.444 |
-| Qwen3.8:27b | 0.944 | 0.760 (수정 후) | 원본 앱 0.056 |
+| Qwen3.8:27b | 0.944 (thinking medium) | 0.889 (헤드리스, thinking off) → 0.950 (헤드리스, thinking medium) | GUI 수정본 thinking off 0.760, 원본 앱 0.056 |
 
 - 앱 구조 = Aerogravity의 실제 에이전트 코드를 `vscode` 스텁 위에서 실행하는 헤드리스 실행기(`scripts/aero_headless.cjs`). UI·웹뷰는 거치지 않아 실제 GUI와 절대 점수가 ±0.2 정도 다를 수 있으므로 상대 비교용입니다.
-- Qwen: 앱의 `repeat_penalty` 1.3이 주된 원인이었고 1.0으로 바꾸면 0.056 → 0.760입니다. 나머지 격차의 원인은 일부만 규명됐습니다(temperature는 주원인 아님).
+- Qwen: 앱의 `repeat_penalty` 1.3이 주된 원인이었고 1.0으로 바꾸면 0.056 → 0.760입니다. 나머지 격차는 앱이 thinking을 꺼 두는 것이 일부 원인입니다. 같은 헤드리스 조건 18과제에서 thinking off 0.889, medium 0.950(+0.06)이고 medium은 직접 호출 수준입니다(과제당 1회, 과제별로 방향이 갈림, medium은 시간이 최대 약 3배). GUI 0.760과 헤드리스 0.889의 차이는 측정 방식 차이로 보입니다. temperature는 주원인이 아닙니다. 상세: [APP_VS_DIRECT_GAP_ANALYSIS.md](APP_VS_DIRECT_GAP_ANALYSIS.md).
 - Gemma4: 앱이 thinking을 켠 채 호출해 사고 폭주 차단 등으로 0.556입니다. thinking을 끄면 0.825입니다(수정안: [GEMMA4_FIX_HANDOFF.md](GEMMA4_FIX_HANDOFF.md)).
 - API 모델(Sonnet, Nemotron)은 앱 구조가 점수를 떨어뜨리지 않았습니다.
 
@@ -36,6 +36,7 @@ Claude Sonnet 5.5, Qwen3.8:27b(로컬), Nemotron 3 Ultra Free, Gemma4 26b(로컬
 | [BENCHMARK_ONEPAGE.html](BENCHMARK_ONEPAGE.html) | 배포용 한 장 요약 (조건, 차트, 과제 개요) |
 | [REPORT_FULL.md](REPORT_FULL.md) | 전체 평가 보고서 |
 | [AEROGRAVITY_ANALYSIS_AND_FIX.md](AEROGRAVITY_ANALYSIS_AND_FIX.md) | Aerogravity 성능 저하 원인과 수정안 (Qwen) |
+| [APP_VS_DIRECT_GAP_ANALYSIS.md](APP_VS_DIRECT_GAP_ANALYSIS.md) | Gemma4·Qwen 앱 구조 대 직접 호출 격차 원인 분석 |
 | [GEMMA4_FIX_HANDOFF.md](GEMMA4_FIX_HANDOFF.md) | Gemma4 수정안 (thinking 제어) |
 | [FINAL_REPORT.md](FINAL_REPORT.md) | 요약 보고서 |
 | [COMPARE.md](COMPARE.md) | 직접 호출 대 Aerogravity 과제별 표 |
