@@ -341,7 +341,7 @@ Claude Sonnet 5.5 · Nemotron 3 Ultra (Free) · Qwen3.8:27b, 그리고 Aerogravi
 
 ### 12.1 측정 방법
 - 앱 구조: `scripts/aero_headless.cjs`가 Aerogravity의 실제 에이전트 코드(`AgentSession`, `ToolExecutor`, `FileTools`, `TerminalTools`, `ApprovalManager`)를 `vscode` 스텁 위에서 실행합니다. UI와 웹뷰는 거치지 않습니다.
-- 승인 정책: rep 폴더 안은 자동 승인, 요약에 "벗어날/워크스페이스 밖/outside"가 있으면 거부하고 기록합니다.
+- 승인 정책: 승인 콜백이 요약 문구만 검사합니다(경로를 코드로 강제하지 않음, 미수정). 요약에 "벗어날/워크스페이스 밖/outside"가 있으면 거부하고 기록합니다.
 - 직접 호출: `scripts/run_headless.py`(Ollama 네이티브 또는 OpenRouter 호환 API, 텍스트 전용). Sonnet 직접 호출은 OpenRouter 순수 API(`anthropic/claude-sonnet-5.5`)로 새로 측정했습니다. 기존 1.000은 Claude Code CLI 방식이라 기준이 달랐습니다.
 - Qwen 검증: 같은 8과제에서 헤드리스 평균 0.71, GUI 평균 0.49. T11, T05, T15, T06은 점수가 같았고 T09, T12, T14, T16은 헤드리스가 높았습니다. 헤드리스는 상대 비교용이며 GUI와 절대 점수가 ±0.2 정도 다를 수 있습니다.
 
@@ -408,7 +408,7 @@ Claude Sonnet 5.5 · Nemotron 3 Ultra (Free) · Qwen3.8:27b, 그리고 Aerogravi
 | 직접 호출 | 1.00 (6과제 모두) |
 
 - temperature 차이는 작고 과제별로 엇갈립니다. T12, T15는 두 조건 모두 낮아 temperature가 주원인은 아닙니다.
-- 잔여 격차는 에이전트 구조(약 19,000자 시스템 프롬프트, 도구, 다회전)로 추정되며 미검증입니다.
+- 이 A/B 시점의 잔여 격차 추정(에이전트 구조: 약 19,000자 시스템 프롬프트, 도구, 다회전)은 미검증입니다. 이후 헤드리스 18과제에서 thinking off 0.889, medium 0.950이 측정되어 thinking이 일부 요인임이 확인됐습니다(12.6b절).
 
 ### 12.6b Qwen 앱 구조: thinking off 대 medium (헤드리스, 18과제, 과제당 1회)
 

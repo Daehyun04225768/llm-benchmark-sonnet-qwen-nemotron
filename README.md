@@ -40,7 +40,7 @@ Claude Sonnet 5.5, Qwen3.8:27b(로컬), Nemotron 3 Ultra Free, Gemma4 26b(로컬
 | [GEMMA4_FIX_HANDOFF.md](GEMMA4_FIX_HANDOFF.md) | Gemma4 수정안 (thinking 제어) |
 | [FINAL_REPORT.md](FINAL_REPORT.md) | 요약 보고서 |
 | [COMPARE.md](COMPARE.md) | 직접 호출 대 Aerogravity 과제별 표 |
-| [report.md](report.md), [results.csv](results.csv) | 환경·과제별 집계와 원자료 |
+| [report.md](report.md), [results.csv](results.csv) | 환경·과제별 집계와 원자료 (헤드리스 앱 구조 실행은 미포함, `python3 scripts/grade.py <환경 ID>`로 재현. 과제별 점수: APP_VS_DIRECT_GAP_ANALYSIS.md 3.5절) |
 | [ENVIRONMENT.md](ENVIRONMENT.md), [RUNBOOK.md](RUNBOOK.md), [rubric.md](rubric.md) | 측정 환경, 실행 절차, 채점 기준 |
 
 ## 과제 (T01~T18)
