@@ -144,9 +144,10 @@
 | Sonnet 5.5 (OpenRouter) | 1.000 | 1.000 | 직접 호출은 순수 API로 새로 측정(기존 1.000은 Claude CLI) |
 | Nemotron 3 Ultra Free | 0.896 | 0.952 | 낮은 과제: T15 0.33, T16 0.80 |
 | Gemma4 26b | 0.763 (thinking off) | 0.556 (현재) → 0.825 (thinking off 적용) | 직접 thinking 기본값은 0.444 |
-| Qwen3.8 27b | 0.944 | 0.760 (수정 후) | 원본 0.056 |
+| Qwen3.8 27b | 0.944 (thinking medium) | 0.889 (헤드리스, thinking off) / 0.950 (헤드리스, thinking medium) | GUI 수정본 0.760, 원본 0.056 |
 
 - Gemma4: `qwenThinkParam` 대상을 `qwen|gemma4`로 넓히면 0.556 → 0.825. 복사본에서만 측정. 상세는 `GEMMA4_FIX_HANDOFF.md`.
 - Qwen temperature A/B(약한 6과제): 미지정 0.658, temperature 0 0.705, 직접 1.00. temperature는 주원인이 아님.
+- Qwen thinking: 같은 헤드리스 조건 18과제에서 off 0.889, medium 0.950(+0.06). medium은 직접 호출 수준이나 시간이 최대 약 3배(T12 964 s). 과제별 방향이 갈려 1회 측정으로 단정하지 않음. 상세는 `APP_VS_DIRECT_GAP_ANALYSIS.md`.
 - 헤드리스 실행기는 GUI와 절대 점수가 ±0.2 정도 다를 수 있어 상대 비교용. 과제당 1회 측정.
 - 상세 표와 한계: `REPORT_FULL.md` 12절.

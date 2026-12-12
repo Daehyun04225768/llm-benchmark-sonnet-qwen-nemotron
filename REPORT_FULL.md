@@ -352,10 +352,10 @@ Claude Sonnet 5.5 · Nemotron 3 Ultra (Free) · Qwen3.8:27b, 그리고 Aerogravi
 | Sonnet 5.5 (OpenRouter) | 1.000 | 1.000 | 18과제 모두 만점, 오류·승인 거부 없음 |
 | Nemotron 3 Ultra Free | 0.896 | 0.952 | 앱이 +0.056 |
 | Gemma4 26b | 0.763 (thinking off) / 0.444 (기본) | 0.556 (현재 코드) / 0.825 (thinking off 적용) | 현재 코드가 직접 호출(off)보다 -0.207 |
-| Qwen3.8 27b | 0.944 | 0.760 (수정 후, GUI) | 원본 0.056 |
+| Qwen3.8 27b | 0.944 (thinking medium) | 0.889 (헤드리스, thinking off) / 0.950 (헤드리스, thinking medium) | GUI 수정본(thinking off) 0.760, 원본 0.056 |
 
 - API 모델(Sonnet, Nemotron)은 앱 구조가 점수를 떨어뜨리지 않았습니다.
-- 앱 구조가 직접 호출에 못 미친 경우는 로컬 모델(Qwen, Gemma4 현재 코드)뿐입니다.
+- 앱 구조가 직접 호출에 못 미친 경우는 로컬 모델(Qwen thinking off, Gemma4 현재 코드)뿐입니다. Qwen은 thinking medium으로 올리면 직접 호출 수준입니다(12.6절).
 
 ### 12.3 Nemotron (앱 구조 0.952)
 - 만점 16과제. 낮은 과제: T15 0.33(월별 집계·잘못된 행 처리 오류), T16 0.80.
@@ -409,6 +409,20 @@ Claude Sonnet 5.5 · Nemotron 3 Ultra (Free) · Qwen3.8:27b, 그리고 Aerogravi
 
 - temperature 차이는 작고 과제별로 엇갈립니다. T12, T15는 두 조건 모두 낮아 temperature가 주원인은 아닙니다.
 - 잔여 격차는 에이전트 구조(약 19,000자 시스템 프롬프트, 도구, 다회전)로 추정되며 미검증입니다.
+
+### 12.6b Qwen 앱 구조: thinking off 대 medium (헤드리스, 18과제, 과제당 1회)
+
+| 조건 | 평균 | 비고 |
+|---|---|---|
+| 직접 호출 (thinking medium) | 0.944 | T16 = 0 |
+| 앱 구조 GUI, thinking off | 0.760 | 측정 방식이 다름 |
+| 앱 구조 헤드리스, thinking off | 0.889 | 낮은 과제: T07 0.80, T16 0.20, T18 0.00(SQL `ambiguous column name`) |
+| 앱 구조 헤드리스, thinking medium | 0.950 | 17과제 만점, T05만 0.10 |
+
+- 같은 헤드리스 조건에서 thinking 효과는 +0.06입니다. GUI 0.760과 헤드리스 0.889의 차이(약 0.13)는 측정 방식 차이로 보입니다.
+- 과제별로 방향이 갈립니다(medium은 T07·T16·T18 만점이지만 T05 0.10, off는 T05 1.00). 각 1회라 과제 단위 차이는 우연일 수 있습니다.
+- 시간: off 34~348 s, medium 42~964 s(T12).
+- 상세: `APP_VS_DIRECT_GAP_ANALYSIS.md`.
 
 ### 12.7 이 절의 한계
 - 과제당 1회 측정입니다(Gemma4 T09, T12, T16, T18 등 편차 큼).
