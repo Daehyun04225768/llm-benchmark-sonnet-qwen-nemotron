@@ -355,7 +355,7 @@ Claude Sonnet 5.5 · Nemotron 3 Ultra (Free) · Qwen3.8:27b, 그리고 Aerogravi
 | Qwen3.8 27b | 0.944 (thinking medium) | 0.889 (헤드리스, thinking off) / 0.950 (헤드리스, thinking medium) | GUI 수정본(thinking off) 0.760, 원본 0.056 |
 
 - API 모델(Sonnet, Nemotron)은 앱 구조가 점수를 떨어뜨리지 않았습니다.
-- 앱 구조가 직접 호출에 못 미친 경우는 로컬 모델(Qwen thinking off, Gemma4 현재 코드)뿐입니다. Qwen은 thinking medium으로 올리면 직접 호출 수준입니다(12.6절).
+- 앱 구조가 직접 호출에 못 미친 경우는 로컬 모델(Qwen thinking off, Gemma4 현재 코드)뿐입니다. Qwen은 thinking medium으로 올리면 직접 호출 수준입니다(12.6b절).
 
 ### 12.3 Nemotron (앱 구조 0.952)
 - 만점 16과제. 낮은 과제: T15 0.33(월별 집계·잘못된 행 처리 오류), T16 0.80.
